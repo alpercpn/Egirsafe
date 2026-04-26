@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Egirsafe.ViewModels"
+             x:Class="Egirsafe.Views.ProfilePage"
+             x:DataType="vm:ProfilePageViewModel"
+             Title="Profil"
+             BackgroundColor="{StaticResource Background}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="16" Padding="16">
+
+            <!-- HERO -->
+            <Border Style="{StaticResource HeroCard}" Background="{StaticResource HeroGradient}">
+                <Border.Shadow>
+                    <Shadow Brush="#0E3D26" Offset="0,8" Radius="18" Opacity="0.30" />
+                </Border.Shadow>
+                <VerticalStackLayout Spacing="12" HorizontalOptions="Center">
+                    <Border WidthRequest="92" HeightRequest="92" StrokeShape="RoundRectangle 46"
+                            BackgroundColor="#33FFFFFF" Stroke="White" StrokeThickness="3"
+                            HorizontalOptions="Center">
+                        <Border.Shadow>
+                            <Shadow Brush="Black" Offset="0,3" Radius="6" Opacity="0.25" />
+                        </Border.Shadow>
+                        <Label Text="🌿" FontSize="48"
+                               HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    </Border>
+                    <Label Text="{Binding UserName}" FontSize="22" FontAttributes="Bold"
+                           TextColor="White" HorizontalTextAlignment="Center" />
+                    <Label Text="{Binding Email}" FontSize="13"
+                           TextColor="#C8E6C9" HorizontalTextAlignment="Center" />
+                    <Border StrokeShape="RoundRectangle 14" StrokeThickness="0"
+                            BackgroundColor="{StaticResource BonusGold}" Padding="12,5"
+                            HorizontalOptions="Center">
+                        <HorizontalStackLayout Spacing="6">
+                            <Label Text="🏅" FontSize="14" VerticalTextAlignment="Center" />
+                            <Label Text="{Binding LevelName}" FontSize="13" FontAttributes="Bold"
+                                   TextColor="{StaticResource SecondaryDarkText}"
+                                   VerticalTextAlignment="Center" />
+                        </HorizontalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- TOHUM EKONOMISI -->
+            <Label Text="🌱 TOHUM EKONOMIN" Style="{StaticResource SectionHeader}" />
+            <Border Style="{StaticResource EcoCard}">
+                <Grid ColumnDefinitions="*,*,*,*,*" ColumnSpacing="6">
+                    <VerticalStackLayout Grid.Column="0" Spacing="2" HorizontalOptions="Center">
+                        <Label Text="🌰" FontSize="22" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding Seeds}" FontSize="16" FontAttributes="Bold"
+                               TextColor="{StaticResource TierSeed}" HorizontalTextAlignment="Center" />
+                        <Label Text="Tohum" FontSize="9" TextColor="{StaticResource TextSecondary}"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2" HorizontalOptions="Center">
+                        <Label Text="🌱" FontSize="22" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding CrackedSeeds}" FontSize="16" FontAttributes="Bold"
+                               TextColor="{StaticResource TierCracked}" HorizontalTextAlignment="Center" />
+                        <Label Text="Catlak" FontSize="9" TextColor="{StaticResource TextSecondary}"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="2" Spacing="2" HorizontalOptions="Center">
+                        <Label Text="🌿" FontSize="22" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding Saplings}" FontSize="16" FontAttributes="Bold"
+                               TextColor="{StaticResource TierSapling}" HorizontalTextAlignment="Center" />
+                        <Label Text="Fidan" FontSize="9" TextColor="{StaticResource TextSecondary}"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="3" Spacing="2" HorizontalOptions="Center">
+                        <Label Text="🌳" FontSize="22" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding Trees}" FontSize="16" FontAttributes="Bold"
+                               TextColor="{StaticResource TierTree}" HorizontalTextAlignment="Center" />
+                        <Label Text="Agac" FontSize="9" TextColor="{StaticResource TextSecondary}"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="4" Spacing="2" HorizontalOptions="Center">
+                        <Label Text="🎯" FontSize="22" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding WheelSpins}" FontSize="16" FontAttributes="Bold"
+                               TextColor="{StaticResource TierWheel}" HorizontalTextAlignment="Center" />
+                        <Label Text="Cark" FontSize="9" TextColor="{StaticResource TextSecondary}"
+                               HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <!-- ETKI METRIKLERI -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="*,*" ColumnSpacing="10" RowSpacing="10">
+                <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource EcoCard}" Padding="14,12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="⭐ Toplam Puan" Style="{StaticResource MetricCaption}" />
+                        <Label Text="{Binding TotalPoints}" Style="{StaticResource MetricValue}"
+                               TextColor="{StaticResource Primary}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource EcoCard}" Padding="14,12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="🌳 Karbon Tasarruf" Style="{StaticResource MetricCaption}" />
+                        <Label Text="{Binding CarbonSaved, StringFormat='-{0:F1} kg'}"
+                               Style="{StaticResource MetricValue}"
+                               TextColor="{StaticResource AccentDark}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource EcoCard}" Padding="14,12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="♻️ Cop Toplanan" Style="{StaticResource MetricCaption}" />
+                        <Label Text="{Binding WasteCollected, StringFormat='{0:F1} kg'}"
+                               Style="{StaticResource MetricValue}"
+                               TextColor="{StaticResource Accent}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource EcoCard}" Padding="14,12">
+                    <VerticalStackLayout Spacing="2">
+                        <Label Text="❤️ Yardim" Style="{StaticResource MetricCaption}" />
+                        <Label Text="{Binding AnimalsHelped, StringFormat='{0} can dostu'}"
+                               Style="{StaticResource MetricValue}"
+                               TextColor="{StaticResource Error}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- MENU -->
+            <Border Style="{StaticResource EcoCard}" Padding="0">
+                <VerticalStackLayout>
+                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="16,14" ColumnSpacing="12">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenSettingsCommand}" />
+                        </Grid.GestureRecognizers>
+                        <Label Grid.Column="0" Text="⚙️" FontSize="20" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Ayarlar" FontSize="15"
+                               TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="›" FontSize="20"
+                               TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="{StaticResource Border}" Margin="16,0" />
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="16,14" ColumnSpacing="12">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenStatsCommand}" />
+                        </Grid.GestureRecognizers>
+                        <Label Grid.Column="0" Text="📊" FontSize="20" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Istatistiklerim" FontSize="15"
+                               TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="›" FontSize="20"
+                               TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="{StaticResource Border}" Margin="16,0" />
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="16,14" ColumnSpacing="12">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenCarbonCommand}" />
+                        </Grid.GestureRecognizers>
+                        <Label Grid.Column="0" Text="🌱" FontSize="20" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Karbon Ayak Izim" FontSize="15"
+                               TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="›" FontSize="20"
+                               TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="{StaticResource Border}" Margin="16,0" />
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="16,14" ColumnSpacing="12">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenAchievementsCommand}" />
+                        </Grid.GestureRecognizers>
+                        <Label Grid.Column="0" Text="🏆" FontSize="20" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Basarimlarim" FontSize="15"
+                               TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="›" FontSize="20"
+                               TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="{StaticResource Border}" Margin="16,0" />
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="16,14" ColumnSpacing="12">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenHowItWorksCommand}" />
+                        </Grid.GestureRecognizers>
+                        <Label Grid.Column="0" Text="📚" FontSize="20" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Nasil Calisir?" FontSize="15"
+                               TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="›" FontSize="20"
+                               TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                    </Grid>
+                    <BoxView HeightRequest="1" Color="{StaticResource Border}" Margin="16,0" />
+
+                    <Grid ColumnDefinitions="Auto,*,Auto" Padding="16,14" ColumnSpacing="12">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding OpenSupportCommand}" />
+                        </Grid.GestureRecognizers>
+                        <Label Grid.Column="0" Text="📞" FontSize="20" VerticalOptions="Center" />
+                        <Label Grid.Column="1" Text="Destek" FontSize="15"
+                               TextColor="{StaticResource TextPrimary}" VerticalOptions="Center" />
+                        <Label Grid.Column="2" Text="›" FontSize="20"
+                               TextColor="{StaticResource TextMuted}" VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- LOGOUT -->
+            <Border StrokeShape="RoundRectangle 14" StrokeThickness="0"
+                    BackgroundColor="{StaticResource Error}" Padding="0" HeightRequest="50">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding LogoutCommand}" />
+                </Border.GestureRecognizers>
+                <Label Text="🚪 Cikis Yap" FontSize="15" FontAttributes="Bold"
+                       TextColor="White"
+                       HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+            </Border>
+
+            <Label Text="Versiyon 1.0.0  ·  EgirSafe" FontSize="11"
+                   TextColor="{StaticResource TextMuted}"
+                   HorizontalTextAlignment="Center" Margin="0,4,0,0" />
+
+            <BoxView HeightRequest="20" Color="Transparent" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

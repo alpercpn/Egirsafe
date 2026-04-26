@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Egirsafe.ViewModels"
+             x:Class="Egirsafe.Views.StorePage"
+             x:DataType="vm:StorePageViewModel"
+             Title="Magaza"
+             BackgroundColor="{StaticResource Background}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="16" Padding="16">
+
+            <!-- Points Header -->
+            <Frame BackgroundColor="{StaticResource BonusGold}" CornerRadius="16" Padding="20"
+                   HasShadow="True" BorderColor="Transparent">
+                <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                    <Label Text="💰 Kullanilabilir Puan" FontSize="14" TextColor="{StaticResource TextPrimary}"
+                           HorizontalTextAlignment="Center" />
+                    <Label Text="{Binding AvailablePoints}" FontSize="36" FontAttributes="Bold"
+                           TextColor="{StaticResource TextPrimary}" HorizontalTextAlignment="Center" />
+                    <Label Text="Puanlarinla indirim kazan!" FontSize="13" TextColor="{StaticResource TextSecondary}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- COUPONS -->
+            <Label Text="🎫 INDIRIMLER" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+
+            <CollectionView ItemsSource="{Binding Coupons}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CouponItem">
+                        <Frame Margin="0,0,0,12" Padding="16" CornerRadius="12"
+                               BackgroundColor="White" HasShadow="True" BorderColor="{StaticResource Border}">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" RowDefinitions="Auto,Auto,Auto">
+
+                                <!-- Business Icon -->
+                                <Frame Grid.RowSpan="3" Grid.Column="0" WidthRequest="50" HeightRequest="50"
+                                       CornerRadius="25" Padding="0" BackgroundColor="{StaticResource Surface}"
+                                       VerticalOptions="Center">
+                                    <Label Text="🏪" FontSize="24" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Frame>
+
+                                <!-- Business Name -->
+                                <Label Grid.Row="0" Grid.Column="1"
+                                       Text="{Binding Coupon.BusinessName}"
+                                       FontSize="16" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+
+                                <!-- Discount -->
+                                <Label Grid.Row="1" Grid.Column="1"
+                                       Text="{Binding Coupon.DiscountText}"
+                                       FontSize="18" FontAttributes="Bold" TextColor="{StaticResource Error}" />
+
+                                <!-- Points Required -->
+                                <Label Grid.Row="2" Grid.Column="1"
+                                       Text="{Binding Coupon.RequiredPoints, StringFormat='💎 {0} puan'}"
+                                       FontSize="13" TextColor="{StaticResource TextSecondary}" />
+
+                                <!-- Redeem Button -->
+                                <Button Grid.RowSpan="3" Grid.Column="2"
+                                        Text="KULLAN"
+                                        FontAttributes="Bold"
+                                        CornerRadius="8"
+                                        HeightRequest="40"
+                                        WidthRequest="90"
+                                        FontSize="13"
+                                        VerticalOptions="Center"
+                                        Command="{Binding RedeemCommand}"
+                                        CommandParameter="{Binding Coupon.Id}">
+                                    <Button.Triggers>
+                                        <DataTrigger TargetType="Button" Binding="{Binding CanAfford}" Value="True">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource Accent}" />
+                                            <Setter Property="TextColor" Value="White" />
+                                        </DataTrigger>
+                                        <DataTrigger TargetType="Button" Binding="{Binding CanAfford}" Value="False">
+                                            <Setter Property="BackgroundColor" Value="{StaticResource Gray200}" />
+                                            <Setter Property="TextColor" Value="{StaticResource TextSecondary}" />
+                                        </DataTrigger>
+                                    </Button.Triggers>
+                                </Button>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- MY COUPONS -->
+            <Label Text="🎫 KUPONLARIM" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource TextPrimary}" />
+
+            <Frame Padding="20" CornerRadius="12" BackgroundColor="White" HasShadow="True" BorderColor="{StaticResource Border}"
+                   IsVisible="True">
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <Label Text="Henuz kupon almadiniz." FontSize="14"
+                           TextColor="{StaticResource TextSecondary}" HorizontalTextAlignment="Center" />
+                    <Label Text="Yukaridaki indirimlerden birini secin!" FontSize="13"
+                           TextColor="{StaticResource TextSecondary}" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <BoxView HeightRequest="20" Color="Transparent" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

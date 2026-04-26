@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Egirsafe.ViewModels"
+             xmlns:models="clr-namespace:Egirsafe.Models"
+             x:Class="Egirsafe.Views.MainPage"
+             x:DataType="vm:MainPageViewModel"
+             Title="EgirSafe"
+             BackgroundColor="{StaticResource Background}">
+
+    <RefreshView Command="{Binding LoadDataCommand}" IsRefreshing="{Binding IsLoading}">
+        <ScrollView>
+            <VerticalStackLayout Spacing="16" Padding="16,12,16,16">
+
+                <!-- ============= HERO HEADER ============= -->
+                <Border Style="{StaticResource HeroCard}" Background="{StaticResource HeroGradient}">
+                    <Border.Shadow>
+                        <Shadow Brush="#0E3D26" Offset="0,8" Radius="18" Opacity="0.30" />
+                    </Border.Shadow>
+
+                    <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="14">
+                        <!-- Top row: avatar / name / bell -->
+                        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                            <Border Grid.Column="0" StrokeShape="RoundRectangle 24"
+                                    BackgroundColor="#33FFFFFF" StrokeThickness="0"
+                                    WidthRequest="48" HeightRequest="48">
+                                <Label Text="🌿" FontSize="26"
+                                       HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="0">
+                                <Label Text="{Binding Greeting, StringFormat='{0},'}"
+                                       FontSize="13" TextColor="#C8E6C9" />
+                                <Label Text="{Binding UserName}" FontSize="20"
+                                       FontAttributes="Bold" TextColor="White" />
+                            </VerticalStackLayout>
+
+                            <Border Grid.Column="2" StrokeShape="RoundRectangle 22"
+                                    BackgroundColor="#33FFFFFF" StrokeThickness="0"
+                                    WidthRequest="44" HeightRequest="44">
+                                <Label Text="🔔" FontSize="18"
+                                       HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                            </Border>
+                        </Grid>
+
+                        <!-- Level pill row -->
+                        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0" Spacing="6">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Border StrokeShape="RoundRectangle 12" StrokeThickness="0"
+                                            BackgroundColor="{StaticResource BonusGold}" Padding="8,3">
+                                        <Label Text="{Binding LevelName}"
+                                               FontSize="11" FontAttributes="Bold"
+                                               TextColor="{StaticResource SecondaryDarkText}" />
+                                    </Border>
+                                    <Label Text="{Binding TotalPoints, StringFormat='⭐ {0} puan'}"
+                                           FontSize="13" TextColor="White"
+                                           VerticalTextAlignment="Center" />
+                                    <Label Text="{Binding BadgeCount, StringFormat='🏅 {0}'}"
+                                           FontSize="13" TextColor="White"
+                                           VerticalTextAlignment="Center" />
+                                </HorizontalStackLayout>
+
+                                <ProgressBar Progress="{Binding LevelProgress}"
+                                             ProgressColor="{StaticResource BonusGold}"
+                                             BackgroundColor="#1A000000" HeightRequest="6" />
+                                <Label Text="{Binding PointsToNextLevel, StringFormat='{0} puan sonraki seviyeye'}"
+                                       FontSize="11" TextColor="#C8E6C9" />
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- ============= TOHUM EKONOMISI ============= -->
+                <Border Style="{StaticResource EcoCard}" Padding="16,14">
+                    <Border.Shadow>
+                        <Shadow Brush="#1B5E3F" Offset="0,4" Radius="10" Opacity="0.12" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="12">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0" Text="🌱 TOHUM BAKİYEN"
+                                   FontSize="15" FontAttributes="Bold"
+                                   TextColor="{StaticResource TextPrimary}" />
+                            <Label Grid.Column="1" Text="Donusturup buyut" FontSize="11"
+                                   TextColor="{StaticResource TextSecondary}"
+                                   VerticalTextAlignment="Center" />
+                        </Grid>
+
+                        <!-- 4 tier card row -->
+                        <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="8">
+                            <!-- Tohum -->
+                            <Border Grid.Column="0" StrokeShape="RoundRectangle 14"
+                                    StrokeThickness="0" BackgroundColor="#FFF3E0" Padding="6,10">
+                                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                    <Label Text="🌰" FontSize="22" HorizontalTextAlignment="Center" />
+                                    <Label Text="{Binding Seeds}" FontSize="20" FontAttributes="Bold"
+                                           TextColor="{StaticResource TierSeed}" HorizontalTextAlignment="Center" />
+                                    <Label Text="Tohum" FontSize="10"
+                                           TextColor="{StaticResource TextSecondary}"
+                                           HorizontalTextAlignment="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <!-- Catlamis Tohum -->
+                            <Border Grid.Column="1" StrokeShape="RoundRectangle 14"
+                                    StrokeThickness="0" BackgroundColor="#F1F8E9" Padding="6,10">
+                                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                    <Label Text="🌱" FontSize="22" HorizontalTextAlignment="Center" />
+                                    <Label Text="{Binding CrackedSeeds}" FontSize="20" FontAttributes="Bold"
+                                           TextColor="{StaticResource TierCracked}" HorizontalTextAlignment="Center" />
+                                    <Label Text="Catlak" FontSize="10"
+                                           TextColor="{StaticResource TextSecondary}"
+                                           HorizontalTextAlignment="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <!-- Fidan -->
+                            <Border Grid.Column="2" StrokeShape="RoundRectangle 14"
+                                    StrokeThickness="0" BackgroundColor="#E8F5E9" Padding="6,10">
+                                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                    <Label Text="🌿" FontSize="22" HorizontalTextAlignment="Center" />
+                                    <Label Text="{Binding Saplings}" FontSize="20" FontAttributes="Bold"
+                                           TextColor="{StaticResource TierSapling}" HorizontalTextAlignment="Center" />
+                                    <Label Text="Fidan" FontSize="10"
+                                           TextColor="{StaticResource TextSecondary}"
+                                           HorizontalTextAlignment="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <!-- Agac -->
+                            <Border Grid.Column="3" StrokeShape="RoundRectangle 14"
+                                    StrokeThickness="0" BackgroundColor="#C8E6C9" Padding="6,10">
+                                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                    <Label Text="🌳" FontSize="22" HorizontalTextAlignment="Center" />
+                                    <Label Text="{Binding Trees}" FontSize="20" FontAttributes="Bold"
+                                           TextColor="{StaticResource TierTree}" HorizontalTextAlignment="Center" />
+                                    <Label Text="Agac" FontSize="10"
+                                           TextColor="{StaticResource TextSecondary}"
+                                           HorizontalTextAlignment="Center" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+
+                        <!-- Bahcem CTA -->
+                        <Border StrokeShape="RoundRectangle 14" StrokeThickness="0"
+                                Background="{StaticResource GardenGradient}" Padding="14,12">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding OpenGardenCommand}" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                <Label Grid.Column="0" Text="🌱" FontSize="32" VerticalOptions="Center" />
+                                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                    <Label Text="BAHCEM" FontSize="15" FontAttributes="Bold" TextColor="White" />
+                                    <Label Text="Tohumlari surukle, birlestir, agac yetistir!"
+                                           FontSize="11" TextColor="#C8E6C9" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2" Text="▸" FontSize="22" TextColor="White"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ============= CARK CTA ============= -->
+                <Border StrokeShape="RoundRectangle 18" StrokeThickness="0"
+                        Background="{StaticResource WheelCardGradient}" Padding="16,14">
+                    <Border.Shadow>
+                        <Shadow Brush="#FF6F00" Offset="0,6" Radius="14" Opacity="0.30" />
+                    </Border.Shadow>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding OpenWheelCommand}" />
+                    </Border.GestureRecognizers>
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                        <Border Grid.Column="0" StrokeShape="RoundRectangle 28"
+                                BackgroundColor="#33FFFFFF" StrokeThickness="0"
+                                WidthRequest="56" HeightRequest="56">
+                            <Label Text="🎡" FontSize="30"
+                                   HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="SANS CARKI" FontSize="15" FontAttributes="Bold" TextColor="White">
+                                <Label.Shadow><Shadow Brush="Black" Offset="0,1" Radius="3" Opacity="0.4" /></Label.Shadow>
+                            </Label>
+                            <Label FontSize="12" TextColor="#FFE0B2">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label" Binding="{Binding HasWheelSpins}" Value="True">
+                                        <Setter Property="Text" Value="Cevirme zamani! Hadi bir kupon kazan." />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label" Binding="{Binding HasWheelSpins}" Value="False">
+                                        <Setter Property="Text" Value="Once Gelismis Agac yetistir." />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+                        </VerticalStackLayout>
+                        <Border Grid.Column="2" StrokeShape="RoundRectangle 16"
+                                BackgroundColor="White" StrokeThickness="0" Padding="10,6">
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="🎯" FontSize="14" VerticalTextAlignment="Center" />
+                                <Label Text="{Binding WheelSpins}" FontSize="16" FontAttributes="Bold"
+                                       TextColor="#E65100" VerticalTextAlignment="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </Grid>
+                </Border>
+
+                <!-- ============= GUNLUK GOREVLER ============= -->
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0" Text="⚡ BUGUNUN GOREVLERI" Style="{StaticResource SectionHeader}" />
+                    <Label Grid.Column="1" Text="{Binding DailyQuestSummary}"
+                           FontSize="11" TextColor="{StaticResource TextSecondary}"
+                           VerticalTextAlignment="Center" />
+                </Grid>
+
+                <Border Style="{StaticResource EcoCard}" Padding="6">
+                    <CollectionView ItemsSource="{Binding DailyQuests}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:DailyQuestItem">
+                                <Border StrokeShape="RoundRectangle 12" StrokeThickness="0"
+                                        BackgroundColor="Transparent" Padding="10,8" Margin="0,2">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                        <!-- Category badge -->
+                                        <Border Grid.Column="0" StrokeShape="RoundRectangle 18"
+                                                StrokeThickness="0" WidthRequest="36" HeightRequest="36"
+                                                BackgroundColor="{Binding CategoryColor}">
+                                            <Label Text="{Binding CategoryIcon}" FontSize="18"
+                                                   HorizontalTextAlignment="Center"
+                                                   VerticalTextAlignment="Center" />
+                                        </Border>
+
+                                        <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                                            <Label Text="{Binding Title}" FontSize="13" FontAttributes="Bold"
+                                                   TextColor="{StaticResource TextPrimary}">
+                                                <Label.Triggers>
+                                                    <DataTrigger TargetType="Label" Binding="{Binding IsCompleted}" Value="True">
+                                                        <Setter Property="TextDecorations" Value="Strikethrough" />
+                                                        <Setter Property="TextColor" Value="{StaticResource TextSecondary}" />
+                                                    </DataTrigger>
+                                                </Label.Triggers>
+                                            </Label>
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                                <ProgressBar Grid.Column="0" Progress="{Binding Progress}"
+                                                             ProgressColor="{StaticResource Accent}"
+                                                             VerticalOptions="Center" />
+                                                <Label Grid.Column="1" Text="{Binding ProgressText}"
+                                                       FontSize="10" TextColor="{StaticResource TextSecondary}"
+                                                       VerticalTextAlignment="Center" />
+                                            </Grid>
+                                        </VerticalStackLayout>
+
+                                        <VerticalStackLayout Grid.Column="2" Spacing="0"
+                                                              HorizontalOptions="End" VerticalOptions="Center">
+                                            <Label Text="{Binding SeedReward, StringFormat='+{0} 🌰'}"
+                                                   FontSize="13" FontAttributes="Bold"
+                                                   TextColor="{StaticResource Accent}"
+                                                   HorizontalTextAlignment="End" />
+                                            <Label Text="{Binding Points, StringFormat='+{0} puan'}"
+                                                   FontSize="10" TextColor="{StaticResource TextSecondary}"
+                                                   HorizontalTextAlignment="End" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Border>
+
+                <!-- ============= ETKI METRIKLERI ============= -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Border Grid.Column="0" Style="{StaticResource EcoCard}"
+                            Background="{StaticResource DarkSurfaceGradient}" Padding="14,12">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="♻️ COP TOPLADIN" FontSize="10" TextColor="#A5D6A7" />
+                            <Label Text="{Binding WasteCollected, StringFormat='{0:F1} kg'}"
+                                   FontSize="22" FontAttributes="Bold" TextColor="White" />
+                            <Label Text="Bu hafta" FontSize="10" TextColor="#A5D6A7" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource EcoCard}"
+                            Background="{StaticResource DarkSurfaceGradient}" Padding="14,12">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="🌳 KARBON TASARRUF" FontSize="10" TextColor="#A5D6A7" />
+                            <Label Text="{Binding CarbonSaved, StringFormat='-{0:F1} kg'}"
+                                   FontSize="22" FontAttributes="Bold" TextColor="White" />
+                            <Label Text="CO₂ azaltimi" FontSize="10" TextColor="#A5D6A7" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- ============= LIDERBOARD ============= -->
+                <Label Text="🏆 LIDERBOARD (Bu Hafta)" Style="{StaticResource SectionHeader}" />
+
+                <Border Style="{StaticResource EcoCard}" Padding="6">
+                    <CollectionView ItemsSource="{Binding Leaderboard}">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:LeaderboardEntry">
+                                <Grid ColumnDefinitions="36,*,Auto" Padding="10,8" ColumnSpacing="10">
+                                    <Border Grid.Column="0" StrokeShape="RoundRectangle 14"
+                                            StrokeThickness="0" WidthRequest="32" HeightRequest="32"
+                                            BackgroundColor="{StaticResource SurfaceAlt}">
+                                        <Label Text="{Binding RankDisplay}" FontSize="15" FontAttributes="Bold"
+                                               TextColor="{StaticResource TextPrimary}"
+                                               HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                    </Border>
+                                    <Label Grid.Column="1" Text="{Binding UserName}" FontSize="14"
+                                           TextColor="{StaticResource TextPrimary}" VerticalOptions="Center">
+                                        <Label.Triggers>
+                                            <DataTrigger TargetType="Label" Binding="{Binding IsCurrentUser}" Value="True">
+                                                <Setter Property="FontAttributes" Value="Bold" />
+                                                <Setter Property="TextColor" Value="{StaticResource Primary}" />
+                                            </DataTrigger>
+                                        </Label.Triggers>
+                                    </Label>
+                                    <Border Grid.Column="2" Style="{StaticResource PillTag}"
+                                            BackgroundColor="{StaticResource PrimaryPale}">
+                                        <Label Text="{Binding Points, StringFormat='{0} 🌳'}"
+                                               FontSize="11" FontAttributes="Bold"
+                                               TextColor="{StaticResource PrimaryDark}" />
+                                    </Border>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </Border>
+
+                <!-- ============= ONERILEN GOREVLER ============= -->
+                <Label Text="💡 SANA YAKIN GOREVLER" Style="{StaticResource SectionHeader}" />
+
+                <CollectionView ItemsSource="{Binding Recommendations}"
+                                ItemsLayout="HorizontalList" HeightRequest="160">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:LocationItem">
+                            <Border Margin="0,0,12,0" Padding="14" WidthRequest="220"
+                                    StrokeShape="RoundRectangle 16" StrokeThickness="0"
+                                    BackgroundColor="{StaticResource Surface}">
+                                <Border.Shadow>
+                                    <Shadow Brush="#1B5E3F" Offset="0,3" Radius="8" Opacity="0.10" />
+                                </Border.Shadow>
+                                <VerticalStackLayout Spacing="6">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Grid.Column="0" Text="{Binding Location.Name}"
+                                               FontSize="14" FontAttributes="Bold"
+                                               TextColor="{StaticResource TextPrimary}"
+                                               LineBreakMode="TailTruncation" />
+                                        <Label Grid.Column="1" Text="{Binding CrowdIcon}" FontSize="14" />
+                                    </Grid>
+                                    <Label Text="{Binding DistanceText, StringFormat='📍 {0} uzakta'}"
+                                           FontSize="12" TextColor="{StaticResource TextSecondary}" />
+                                    <Label Text="{Binding CrowdText}"
+                                           FontSize="11" TextColor="{StaticResource TextSecondary}" />
+                                    <Border Style="{StaticResource PillTag}"
+                                            BackgroundColor="{StaticResource PrimaryPale}"
+                                            HorizontalOptions="Start">
+                                        <Label Text="{Binding CalculatedPoints, StringFormat='+{0} puan'}"
+                                               FontSize="11" FontAttributes="Bold"
+                                               TextColor="{StaticResource PrimaryDark}" />
+                                    </Border>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <BoxView HeightRequest="24" Color="Transparent" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+
+</ContentPage>
